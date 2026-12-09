@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180247-1C28-duric-jevdenic-stopar-question-24",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every quotient digraph functor $T$ with the prescribed adjacency and morphism rules have the following property? For every finite unital ring $A$ and all $a,b\\in A$ with $a\\approx_A b$, there exist units $u,v\\in A^\\times$ satisfying\n\n$$\na=bu\\qquad\\text{and}\\qquad a=vb.\n$$",
+          "title": "Đurić–Jevđenić–Stopar Question 2.4 on zero-divisor graph compression for finite unital rings",
+          "value": "The question asks whether association by units on both sides gives the coarsest functorial compression of these zero-product digraphs on finite unital rings."
+        },
+        "zh": {
+          "statement": "满足给定邻接规则和态射规则的每个商有向图函子 $T$ 是否都具有下列性质？对任意有限含幺环 $A$ 及任意满足 $a\\approx_A b$ 的 $a,b\\in A$，都存在单位 $u,v\\in A^\\times$，使得\n\n$$\na=bu\\qquad\\text{且}\\qquad a=vb.\n$$",
+          "title": "Đurić–Jevđenić–Stopar 关于有限含幺环零因子图压缩的问题 2.4",
+          "value": "这道题考察两侧相伴关系是否给出了有限含幺环零乘积有向图所能采用的最粗函子性压缩。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alen Đurić",
+          "Sara Jevđenić",
+          "Nik Stopar"
+        ],
+        "locator": "Section 2, printed p. 5, Question 2.4, “Does the conclusion of Proposition 2.3 hold for any finite unital ring A?” Proposition 2.3(i)–(ii), p. 4, gives the functor hypotheses. The relation of association by units on both sides is defined on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Đurić, Jevđenić, and Stopar posed Question 2.4 and proved the case of finite products of finite unital algebras over fields in Proposition 2.3. The cited TrureTuring declaration gives an affirmative answer for all finite unital rings.",
+        "revision": "2ffe3d0be9b43aab2160a0aacdce77d0336fb9dd",
+        "sha256": "bdccafc8212fe2a3ed6c1c27e23e90b81ee69c1aefe34b187601f4df63df839c"
+      },
+      "state": "preparing",
+      "target_digest": "91df83e9ef4b876c369cfd52da4c68ed434e8e2f874b2de61e8f895074162462"
+    }
+  }
 }
