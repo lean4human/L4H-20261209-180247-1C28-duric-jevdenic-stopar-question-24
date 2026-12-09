@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each finite unital ring $R$, choose an equivalence relation $\\approx_R$ on all its elements and write $[x]_R$ for the class of $x$. Suppose the family induces a functor $T$ from the category of finite unital rings and unital ring homomorphisms to directed graphs.",
+      "id": "finite-ring-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (rel : ∀ (R : Type u) [Ring R] [Finite R], Setoid R),\n    DJSQuestion24QuotientDigraphFunctor rel →\n    ∀ (A : Type u) [Ring A] [Finite A] (a b : A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $T(R)$ are the classes of $\\approx_R$.",
+      "id": "quotient-vertices",
+      "lean_fragment": "    (rel : ∀ (R : Type u) [Ring R] [Finite R], Setoid R) where\n  graph (R : Type u) [Ring R] [Finite R] : Digraph (Quotient (rel R))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every ordered pair $x,y\\in R$, there is an edge $[x]_R\\to[y]_R$ exactly when $xy=0$, including when the two classes coincide.",
+      "id": "exact-adjacency",
+      "lean_fragment": "  adj_mk {R : Type u} [Ring R] [Finite R] (a b : R) :\n    (graph R).Adj (Quotient.mk (rel R) a) (Quotient.mk (rel R) b) ↔ a * b = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each unital ring homomorphism $f\\colon R\\to S$ acts on vertices by $[x]_R\\mapsto[f(x)]_S$.",
+      "id": "induced-morphism",
+      "lean_fragment": "  map {R S : Type u} [Ring R] [Ring S] [Finite R] [Finite S] :\n    (R →+* S) → Quotient (rel R) → Quotient (rel S)\n  map_mk {R S : Type u} [Ring R] [Ring S] [Finite R] [Finite S] (f : R →+* S) (a : R) :\n    map f (Quotient.mk (rel R) a) = Quotient.mk (rel S) (f a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the family induces a functor $T$ from the category of finite unital rings and unital ring homomorphisms to directed graphs.",
+      "id": "functor-laws",
+      "lean_fragment": "  map_adj {R S : Type u} [Ring R] [Ring S] [Finite R] [Finite S]\n      (f : R →+* S) {a b : Quotient (rel R)} :\n    (graph R).Adj a b → (graph S).Adj (map f a) (map f b)\n  map_id {R : Type u} [Ring R] [Finite R] (a : Quotient (rel R)) :\n    map (RingHom.id R) a = a\n  map_comp {R S T : Type u} [Ring R] [Ring S] [Ring T] [Finite R] [Finite S] [Finite T]\n      (f : R →+* S) (g : S →+* T) (a : Quotient (rel R)) :\n    map (g.comp f) a = map g (map f a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every quotient digraph functor $T$ with the prescribed adjacency and morphism rules have the following property? For every finite unital ring $A$ and all $a,b\\in A$ with $a\\approx_A b$, there exist units $u,v\\in A^\\times$ satisfying",
+      "id": "equal-classes",
+      "lean_fragment": "  ∀ (rel : ∀ (R : Type u) [Ring R] [Finite R], Setoid R),\n    DJSQuestion24QuotientDigraphFunctor rel →\n    ∀ (A : Type u) [Ring A] [Finite A] (a b : A),\n      Quotient.mk (rel A) a = Quotient.mk (rel A) b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na=bu\\qquad\\text{and}\\qquad a=vb.\n$$",
+      "id": "two-sided-unit-conclusion",
+      "lean_fragment": "∃ U V : Aˣ, a = b * (U : A) ∧ a = (V : A) * b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ffe3d0be9b43aab2160a0aacdce77d0336fb9dd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes the ordered adjacency test and induced maps explicit, and expresses the unrestricted conclusion as right and left unit equations.",
+      "credit": "Alen Đurić, Sara Jevđenić, and Nik Stopar posed Question 2.4 in arXiv:1810.02776v1 in 2018 and proved the finite-product case of Proposition 2.3. The cited TrureTuring theorem supplies the later general answer.",
+      "motivation": "The question asks whether every functorial quotient graph defined by zero products identifies only elements that are already associated by units on both sides.",
+      "statement": "Does every quotient digraph functor $T$ with the prescribed adjacency and morphism rules have the following property? For every finite unital ring $A$ and all $a,b\\in A$ with $a\\approx_A b$, there exist units $u,v\\in A^\\times$ satisfying\n\n$$\na=bu\\qquad\\text{and}\\qquad a=vb.\n$$",
+      "title": "Đurić–Jevđenić–Stopar Question 2.4 on zero-divisor graph compression for finite unital rings"
+    },
+    "zh": {
+      "contribution": "Lean 题面显式规定有序邻接和保幺同态诱导的映射，并用右乘单位与左乘单位的两个等式表达对任意有限含幺环的结论。",
+      "credit": "Alen Đurić、Sara Jevđenić 与 Nik Stopar 在 2018 年的 arXiv:1810.02776v1 提出问题 2.4，并在命题 2.3 证明有限含幺代数的有限直积情形。所引 TrureTuring 声明给出后来的一般解答。",
+      "motivation": "这道题考察以零乘积定义邻接的商有向图函子，是否只能合并在左右两侧都相伴的环元素。",
+      "statement": "满足给定邻接规则和态射规则的每个商有向图函子 $T$ 是否都具有下列性质？对任意有限含幺环 $A$ 及任意满足 $a\\approx_A b$ 的 $a,b\\in A$，都存在单位 $u,v\\in A^\\times$，使得\n\n$$\na=bu\\qquad\\text{且}\\qquad a=vb.\n$$",
+      "title": "Đurić–Jevđenić–Stopar 关于有限含幺环零因子图压缩的问题 2.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180247-1C28-duric-jevdenic-stopar-question-24",
+  "review_scope": {
+    "boundary_cases": "Proposition 2.3(i) tests every ordered pair, so coincident classes and loops are included. The paper identifies the zero ring as terminal in FinRing, and the unit equations for its sole element use its identity unit.",
+    "correspondence": {
+      "conclusion": "For all a and b of A whose classes coincide, there exist units U and V in A with a equal to b times U and a equal to V times b.",
+      "correspondence": "The target quantifies over the families and functors of Proposition 2.3, uses equality of quotient classes for its antecedent, and concludes association on both sides in an arbitrary finite unital ring.",
+      "definitions": "Setoids and their quotients give equivalence classes. Directed edges are the adjacency relation on the quotient, and association on page 3 means the two separate unit equations.",
+      "hypotheses": "A family of equivalence relations on all finite unital rings gives a functor with exact ordered zero-product adjacency and vertex maps induced by every unital ring homomorphism.",
+      "reviewer": "site-review-UCqXl2jHNxyCx4AaBbM53MuBcpnoQnG7YHcKzQN3t1s",
+      "scope": "The question removes the restriction on A to a finite product of finite algebras over fields. Finiteness and the unit remain required, and the paper separately asks about undirected cliques in Question 3.8.",
+      "source_statement": "Question 2.4 on page 5 asks whether the implication in Proposition 2.3 holds for every finite unital ring A. The proposition on page 4 supplies the hypotheses."
+    },
+    "dependencies": "The target uses Mathlib ring and finiteness types, quotients, directed adjacency, and units. Its statement formalizes Proposition 2.3(i) and (ii) and the extension in Question 2.4, while the fixed TrureTuring result is cited for the proof.",
+    "domains": "The objects are associative finite unital rings of the given Lean universe, including the zero ring. The morphisms are all unital ring homomorphisms, and the graph vertices are classes of all ring elements.",
+    "nonvacuity": "The equality relation on every ring and the canonical association family of Definition 2.5 both supply functors. The latter gives coincident classes for distinct units in a finite matrix ring.",
+    "preparer": "site-publication-2ffe3d0be9b43aab2160a0aacdce77d0336fb9dd",
+    "reviewer": "site-review-UCqXl2jHNxyCx4AaBbM53MuBcpnoQnG7YHcKzQN3t1s",
+    "source_sha256": "bdccafc8212fe2a3ed6c1c27e23e90b81ee69c1aefe34b187601f4df63df839c",
+    "target_digest": "91df83e9ef4b876c369cfd52da4c68ed434e8e2f874b2de61e8f895074162462"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alen Đurić",
+      "Sara Jevđenić",
+      "Nik Stopar"
+    ],
+    "locator": "Section 2, printed p. 5, Question 2.4, “Does the conclusion of Proposition 2.3 hold for any finite unital ring A?” Proposition 2.3(i)–(ii), p. 4, gives the functor hypotheses. The relation of association by units on both sides is defined on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Đurić, Jevđenić, and Stopar posed Question 2.4 and proved the case of finite products of finite unital algebras over fields in Proposition 2.3. The cited TrureTuring declaration gives an affirmative answer for all finite unital rings.",
+    "revision": "2ffe3d0be9b43aab2160a0aacdce77d0336fb9dd",
+    "sha256": "bdccafc8212fe2a3ed6c1c27e23e90b81ee69c1aefe34b187601f4df63df839c"
+  },
+  "source_digest": "bdccafc8212fe2a3ed6c1c27e23e90b81ee69c1aefe34b187601f4df63df839c",
+  "sources": {
+    "README.md": {
+      "sha256": "bdccafc8212fe2a3ed6c1c27e23e90b81ee69c1aefe34b187601f4df63df839c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Basic\nimport Mathlib.GroupTheory.FiniteAbelian.Basic\n\nuniverse u\n\n/-- The quotient digraph presentation of Proposition 2.3, with ordered edges including loops. -/\nstructure DJSQuestion24QuotientDigraphFunctor\n    (rel : ∀ (R : Type u) [Ring R] [Finite R], Setoid R) where\n  graph (R : Type u) [Ring R] [Finite R] : Digraph (Quotient (rel R))\n  adj_mk {R : Type u} [Ring R] [Finite R] (a b : R) :\n    (graph R).Adj (Quotient.mk (rel R) a) (Quotient.mk (rel R) b) ↔ a * b = 0\n  map {R S : Type u} [Ring R] [Ring S] [Finite R] [Finite S] :\n    (R →+* S) → Quotient (rel R) → Quotient (rel S)\n  map_mk {R S : Type u} [Ring R] [Ring S] [Finite R] [Finite S] (f : R →+* S) (a : R) :\n    map f (Quotient.mk (rel R) a) = Quotient.mk (rel S) (f a)\n  map_adj {R S : Type u} [Ring R] [Ring S] [Finite R] [Finite S]\n      (f : R →+* S) {a b : Quotient (rel R)} :\n    (graph R).Adj a b → (graph S).Adj (map f a) (map f b)\n  map_id {R : Type u} [Ring R] [Finite R] (a : Quotient (rel R)) :\n    map (RingHom.id R) a = a\n  map_comp {R S T : Type u} [Ring R] [Ring S] [Ring T] [Finite R] [Finite S] [Finite T]\n      (f : R →+* S) (g : S →+* T) (a : Quotient (rel R)) :\n    map (g.comp f) a = map g (map f a)\n\n/-- The assertion in Đurić–Jevđenić–Stopar, Question 2.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (rel : ∀ (R : Type u) [Ring R] [Finite R], Setoid R),\n    DJSQuestion24QuotientDigraphFunctor rel →\n    ∀ (A : Type u) [Ring A] [Finite A] (a b : A),\n      Quotient.mk (rel A) a = Quotient.mk (rel A) b →\n        ∃ U V : Aˣ, a = b * (U : A) ∧ a = (V : A) * b\n",
+    "state": "preparing",
+    "target_digest": "91df83e9ef4b876c369cfd52da4c68ed434e8e2f874b2de61e8f895074162462"
+  },
+  "target_id": "proposition"
+}

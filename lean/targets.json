@@ -24,6 +24,30 @@
           "value": "这道题考察两侧相伴关系是否给出了有限含幺环零乘积有向图所能采用的最粗函子性压缩。"
         }
       },
+      "review": {
+        "boundary_cases": "Proposition 2.3(i) tests every ordered pair, so coincident classes and loops are included. The paper identifies the zero ring as terminal in FinRing, and the unit equations for its sole element use its identity unit.",
+        "correspondence": {
+          "conclusion": "For all a and b of A whose classes coincide, there exist units U and V in A with a equal to b times U and a equal to V times b.",
+          "correspondence": "The target quantifies over the families and functors of Proposition 2.3, uses equality of quotient classes for its antecedent, and concludes association on both sides in an arbitrary finite unital ring.",
+          "definitions": "Setoids and their quotients give equivalence classes. Directed edges are the adjacency relation on the quotient, and association on page 3 means the two separate unit equations.",
+          "hypotheses": "A family of equivalence relations on all finite unital rings gives a functor with exact ordered zero-product adjacency and vertex maps induced by every unital ring homomorphism.",
+          "reviewer": "site-review-UCqXl2jHNxyCx4AaBbM53MuBcpnoQnG7YHcKzQN3t1s",
+          "scope": "The question removes the restriction on A to a finite product of finite algebras over fields. Finiteness and the unit remain required, and the paper separately asks about undirected cliques in Question 3.8.",
+          "source_statement": "Question 2.4 on page 5 asks whether the implication in Proposition 2.3 holds for every finite unital ring A. The proposition on page 4 supplies the hypotheses."
+        },
+        "dependencies": "The target uses Mathlib ring and finiteness types, quotients, directed adjacency, and units. Its statement formalizes Proposition 2.3(i) and (ii) and the extension in Question 2.4, while the fixed TrureTuring result is cited for the proof.",
+        "domains": "The objects are associative finite unital rings of the given Lean universe, including the zero ring. The morphisms are all unital ring homomorphisms, and the graph vertices are classes of all ring elements.",
+        "evidence": {
+          "audit_sha256": "7833729ae29c034453febcae863b988baec83a0fb7d113473a09b82505d095ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a69e0fe250561457a1d280fb816a936d816513c20adb7bb7f41c364fd1eecb1"
+        },
+        "nonvacuity": "The equality relation on every ring and the canonical association family of Definition 2.5 both supply functors. The latter gives coincident classes for distinct units in a finite matrix ring.",
+        "preparer": "site-publication-2ffe3d0be9b43aab2160a0aacdce77d0336fb9dd",
+        "reviewer": "site-review-UCqXl2jHNxyCx4AaBbM53MuBcpnoQnG7YHcKzQN3t1s",
+        "source_sha256": "bdccafc8212fe2a3ed6c1c27e23e90b81ee69c1aefe34b187601f4df63df839c",
+        "target_digest": "91df83e9ef4b876c369cfd52da4c68ed434e8e2f874b2de61e8f895074162462"
+      },
       "source": {
         "authors": [
           "Alen Đurić",
@@ -36,7 +60,7 @@
         "revision": "2ffe3d0be9b43aab2160a0aacdce77d0336fb9dd",
         "sha256": "bdccafc8212fe2a3ed6c1c27e23e90b81ee69c1aefe34b187601f4df63df839c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91df83e9ef4b876c369cfd52da4c68ed434e8e2f874b2de61e8f895074162462"
     }
   }

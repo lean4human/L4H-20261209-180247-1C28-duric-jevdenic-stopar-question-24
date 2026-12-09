@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier allows noncommutative rings, rings of composite characteristic, and the zero ring, which the paper identifies as terminal in FinRing.",
+      "clause": "finite-ring-scope",
+      "conclusion": "After fixing the family and its functor, the conclusion is required for arbitrary elements of each finite unital ring A.",
+      "definitions": "Ring and Finite represent an associative unital ring with finite carrier. RingHom is the class of unital ring homomorphisms used by FinRing.",
+      "dependencies": "The target structure records the paper conditions through quotient types, graph adjacency, unital ring maps, and functor laws. Its imports supply those types.",
+      "hypotheses": "The family and functor retain the hypotheses of Proposition 2.3. Question 2.4 generalizes the test ring A to every finite unital ring.",
+      "nonvacuity": "The family of ordinary equality relations has the zero-product graph on each ring and the usual vertex maps, providing an admissible functor.",
+      "quantifiers": "The target quantifies over families on every finite unital ring and over a quotient digraph functor before it quantifies over the ring A and its elements.",
+      "scope_and_credit": "The authors proved the product-of-algebras case on pages 4 and 5 and posed the unrestricted finite-ring question on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Quotient vertices exist for zero and one. In the zero ring these representatives give the same vertex with its required loop.",
+      "clause": "quotient-vertices",
+      "conclusion": "In the target, equality of the quotient vertices is precisely the source hypothesis that the two representatives are equivalent under the chosen relation.",
+      "definitions": "Setoid R is an equivalence relation on the carrier, and Quotient (rel R) consists of its equivalence classes as in Proposition 2.3(i).",
+      "dependencies": "Quotient.mk gives the class of a representative, and quotient soundness and exactness identify class equality with the relation.",
+      "hypotheses": "The vertices are exactly the classes of the chosen relation on all ring elements, with zero and units included in the carrier.",
+      "nonvacuity": "The graph built using equality of representatives has a vertex for each ring element and satisfies the stated quotient construction.",
+      "quantifiers": "For each finite unital ring the family supplies one equivalence relation, and every element represents a vertex of the associated graph.",
+      "scope_and_credit": "Proposition 2.3(i) uses an arbitrary family of relations. Definition 2.5 supplies the canonical association family as an instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair whose classes coincide is covered by the same rule, and multiplication order remains significant on a noncommutative ring.",
+      "clause": "exact-adjacency",
+      "conclusion": "Equal classes have the same outgoing and incoming adjacency, which makes the zero-product test invariant under replacement of either representative.",
+      "definitions": "Digraph.Adj on the class of the first element and the class of the second element represents the directed edge in Proposition 2.3(i).",
+      "dependencies": "The graph field provides Adjacency on quotient vertices and adj_mk relates it to ring multiplication and zero.",
+      "hypotheses": "The condition is an equivalence between that directed edge and the ordered product a times b being zero, so it applies for every choice of representatives.",
+      "nonvacuity": "For the equality setoid, the ordered zero-product test directly defines adjacency, including the loop on the vertex represented by zero.",
+      "quantifiers": "The adjacency biconditional is imposed for every ordered pair of representatives in every finite unital ring, including pairs in the same class.",
+      "scope_and_credit": "Proposition 2.3(i) gives this exact edge test. Definition 2.5 states explicitly that the canonical directed graphs admit loops.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The field covers identity maps and maps to the zero ring, as well as homomorphisms with nontrivial kernels.",
+      "clause": "induced-morphism",
+      "conclusion": "The representative rule makes the family natural because equal source classes have equal images under the single quotient map.",
+      "definitions": "The type R →+* S is the unital ring homomorphism type. The map field has source Quotient (rel R) and target Quotient (rel S).",
+      "dependencies": "The map and map_mk fields express Proposition 2.3(ii) through RingHom and Quotient.mk with the native ring types.",
+      "hypotheses": "The map_mk field requires the image of every class represented by x to be the class represented by f applied to x.",
+      "nonvacuity": "The family of equality relations admits all these maps, since a ring homomorphism is a function and therefore respects equality.",
+      "quantifiers": "For every pair of finite unital rings R and S and every unital homomorphism f between them, the graph functor provides the stated map on classes.",
+      "scope_and_credit": "Proposition 2.3(ii) prescribes the induced map for every unital ring homomorphism in FinRing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edge preservation includes loops, and map_comp is valid for composable unital homomorphisms even when objects coincide.",
+      "clause": "functor-laws",
+      "conclusion": "These fields express the functorial structure used as a hypothesis before the target concludes two-sided unit association.",
+      "definitions": "A digraph homomorphism preserves directed adjacency, and pointwise identity and composition are the ordinary functor laws.",
+      "dependencies": "The map_adj, map_id, and map_comp fields use graph adjacency, RingHom.id, and RingHom.comp to express the categorical requirements.",
+      "hypotheses": "The well-defined functor in Proposition 2.3 has edge-preserving vertex maps. The three Lean fields make edge preservation, identity, and composition explicit.",
+      "nonvacuity": "For the equality relations, preservation follows from preservation of products and zero. The identities follow from evaluating the prescribed maps on representatives.",
+      "quantifiers": "Edge preservation is required for every morphism and adjacent pair of vertices, and identity and composition laws are required on every vertex.",
+      "scope_and_credit": "The functor comes from Proposition 2.3. Proposition 2.7 illustrates its laws for canonical association, and Proposition 2.8 separately proves product preservation for that canonical functor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The antecedent holds for a equal to b, also when they are zero. It also permits distinct representatives identified by an admissible equivalence.",
+      "clause": "equal-classes",
+      "conclusion": "The implication goes from identifying a and b in the chosen quotient to association by units on both sides.",
+      "definitions": "Equality of the two Quotient.mk terms represents a ≈A b. Association by units is the separate relation denoted by ∼ on page 3.",
+      "dependencies": "For the Setoid rel A, the quotient constructor and its equality have exactly the meaning of equivalence under rel A.",
+      "hypotheses": "The antecedent is equality of the two classes in the chosen quotient for A, under the standing graph functor assumptions.",
+      "nonvacuity": "The canonical functor of Proposition 2.7 identifies distinct units whenever a ring has distinct units, as in the matrix ring M₂ over the field with two elements.",
+      "quantifiers": "For each admissible family and functor, the implication is required for every pair a and b in every finite unital ring A.",
+      "scope_and_credit": "Proposition 2.3 formulates the same antecedent for its special class of A, and Question 2.4 asks for its extension to every finite unital ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The multiplication order matters for noncommutative rings. When a and b are both zero, the two identity units satisfy the equations even in the zero ring.",
+      "clause": "two-sided-unit-conclusion",
+      "conclusion": "The right equation is a = b times U, and the left equation is a = V times b. Both must hold, with independent choices of U and V.",
+      "definitions": "The association relation on page 3 requires one right unit and one left unit. Aˣ in the target is the unit group and its elements coerce to A.",
+      "dependencies": "The conjunction, ring multiplication, and coercions from Aˣ to A express the two equations directly in wishpool_target_prop.",
+      "hypotheses": "The existence clause is conditional on identification by the chosen quotient functor, with both witnesses taken in the same finite ring A.",
+      "nonvacuity": "The conclusion is realized for equal representatives by two identity units, and also for any two units since their products with inverses give the required witnesses.",
+      "quantifiers": "The witnesses are two elements of the unit group of A, existentially quantified after choosing a and b and assuming equality of their classes.",
+      "scope_and_credit": "The two equations come from the authors’ definition of association. The later fixed TrureTuring theorem supplies the affirmative answer in every finite unital ring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a69e0fe250561457a1d280fb816a936d816513c20adb7bb7f41c364fd1eecb1",
+  "repository": "lean4human/L4H-20261209-180247-1C28-duric-jevdenic-stopar-question-24",
+  "reviewer_operation": "site-review-UCqXl2jHNxyCx4AaBbM53MuBcpnoQnG7YHcKzQN3t1s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 2.4 inherits both clauses of Proposition 2.3 and asks for its implication for an arbitrary finite unital ring. The review accounts for the family of equivalences, all quotient vertices, exact ordered adjacency including loops, all induced morphisms and functor laws, the equivalent-pair antecedent, and both unit equations of association. The endomorphism-ring discussion on page 5 is a sufficient route to the same question. Question 3.8 concerns a separate undirected clique invariant.",
+  "source_digest": "bdccafc8212fe2a3ed6c1c27e23e90b81ee69c1aefe34b187601f4df63df839c",
+  "target_id": "proposition"
+}
